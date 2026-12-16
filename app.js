@@ -3,7 +3,7 @@
  * 1) Deploy Code.gs as a Google Apps Script web app.
  * 2) Paste the deployed /exec URL into SCRIPT_URL below.
  */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwaBPH_RGW_P9g7e9Blpntoqy0h6mfyurYSSl1DlQE8eIntI5dvpp0H7R4pKitnbrwA/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxDq19e7gw-auz5VP3dmmHEpujOLUB-PjVSFNa0jJPXK1LyipTkmUIpjwCHOBujTCd_lQ/exec";
 const MAX_IMAGE_BYTES = 1_500_000;
 
 const form = document.getElementById("checkin-form");
@@ -20,6 +20,9 @@ const cameraModal = document.getElementById("camera-modal");
 const cameraVideo = document.getElementById("camera-video");
 const cameraCanvas = document.getElementById("camera-canvas");
 const cameraError = document.getElementById("camera-error");
+const issueTypeSelect = document.getElementById("issue-type");
+const otherIssueField = document.getElementById("other-issue-field");
+const otherIssueInput = document.getElementById("other-issue");
 
 let imageBase64 = "";
 let currentPhotoName = "";
@@ -160,8 +163,19 @@ function isTrustedAppsScriptOrigin(origin) {
 
 function resetFormAfterSuccess() {
   form.reset();
+  otherIssueField.hidden = true;
+  otherIssueInput.required = false;
   clearPhoto();
 }
+
+function updateOtherIssueVisibility() {
+  const isOther = issueTypeSelect.value === "Other";
+  otherIssueField.hidden = !isOther;
+  otherIssueInput.required = isOther;
+  if (!isOther) otherIssueInput.value = "";
+}
+
+issueTypeSelect.addEventListener("change", updateOtherIssueVisibility);
 
 window.addEventListener("message", (event) => {
   const data = event.data;
@@ -252,15 +266,31 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (submitButton.disabled) return;
 
+  const requestId = document.getElementById("request-id").value.trim();
   const tlId = document.getElementById("tl-id").value.trim();
   const wid = document.getElementById("wid").value.trim();
   const location = document.getElementById("location").value.trim();
   const qtyRaw = document.getElementById("qty").value.trim();
+  const issueType = issueTypeSelect.value;
+  const otherIssueType = otherIssueInput.value.trim();
   const remark = document.getElementById("remark").value.trim();
   const qty = Number(qtyRaw);
 
-  if (!tlId || !wid || !location || !qtyRaw || !Number.isInteger(qty) || qty < 1) {
-    setStatus("Enter TL ID, WID, Location and a whole-number Qty greater than zero.", "error");
+  if (!requestId || !tlId || !wid || !location || !qtyRaw || !Number.isInteger(qty) || qty < 1) {
+    setStatus("Enter RequestID, TL ID, WID, Location and a whole-number Qty greater than zero.", "error");
+    return;
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,59}$/.test(requestId)) {
+    setStatus("RequestID must be 1–60 characters and use only letters, numbers, dot, underscore, slash or hyphen.", "error");
+    return;
+  }
+  if (!issueType) {
+    setStatus("Please select an Issue Type.", "error");
+    return;
+  }
+  if (issueType === "Other" && !otherIssueType) {
+    setStatus("Please enter the Other Issue Type.", "error");
+    otherIssueInput.focus();
     return;
   }
   if (!imageBase64) {
@@ -275,10 +305,13 @@ form.addEventListener("submit", (event) => {
   const nonce = makeNonce();
   const payload = {
     nonce,
+    requestId,
     tlId,
     wid,
     location,
     qty,
+    issueType,
+    otherIssueType,
     remark,
     imageBase64,
     photoName: currentPhotoName
