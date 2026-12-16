@@ -3,7 +3,7 @@
  * 1) Deploy Code.gs as a Google Apps Script web app.
  * 2) Paste the deployed /exec URL into SCRIPT_URL below.
  */
-const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwaBPH_RGW_P9g7e9Blpntoqy0h6mfyurYSSl1DlQE8eIntI5dvpp0H7R4pKitnbrwA/exec";
 const MAX_IMAGE_BYTES = 1_500_000;
 
 const form = document.getElementById("checkin-form");
