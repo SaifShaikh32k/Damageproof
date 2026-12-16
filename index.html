@@ -20,6 +20,12 @@
       </header>
 
       <form id="checkin-form" class="card-body" novalidate>
+        <div class="field">
+          <label for="request-id">RequestID <span class="required">*</span></label>
+          <input id="request-id" name="requestId" type="text" placeholder="Enter RequestID" autocomplete="off" maxlength="60" required />
+          <p class="field-hint">Enter the RequestID manually. It will be saved exactly as entered.</p>
+        </div>
+
         <div class="field-grid">
           <div class="field">
             <label for="tl-id">TL ID <span class="required">*</span></label>
@@ -36,14 +42,37 @@
           <input id="location" name="location" type="text" placeholder="Location, aisle or bin" maxlength="120" required />
         </div>
 
+        <div class="field">
+          <label for="issue-type">Issue Type <span class="required">*</span></label>
+          <select id="issue-type" name="issueType" required>
+            <option value="" selected disabled>Select an issue type</option>
+            <option value="Rodent Damage">Rodent Damage</option>
+            <option value="Cat Damage">Cat Damage</option>
+            <option value="Less Air">Less Air</option>
+            <option value="Daily IRT">Daily IRT</option>
+            <option value="Blade Cut">Blade Cut</option>
+            <option value="Theft">Theft</option>
+            <option value="Picking Damage">Picking Damage</option>
+            <option value="Putting Damage">Putting Damage</option>
+            <option value="Box Damage">Box Damage</option>
+            <option value="Dirty">Dirty</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field" id="other-issue-field" hidden>
+          <label for="other-issue">Enter Other Issue Type <span class="required">*</span></label>
+          <input id="other-issue" name="otherIssueType" type="text" placeholder="Describe the new issue type" maxlength="120" />
+        </div>
+
         <div class="field-grid qty-remark-grid">
           <div class="field">
             <label for="qty">Qty <span class="required">*</span></label>
             <input id="qty" name="qty" type="number" inputmode="numeric" min="1" step="1" placeholder="Enter quantity" required />
           </div>
           <div class="field">
-            <label for="remark">Remark</label>
-            <input id="remark" name="remark" type="text" placeholder="Optional remark" maxlength="500" />
+            <label for="remark">Additional Remark</label>
+            <input id="remark" name="remark" type="text" placeholder="Optional details" maxlength="350" />
           </div>
         </div>
 
