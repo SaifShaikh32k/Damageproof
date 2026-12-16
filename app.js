@@ -3,7 +3,7 @@
  * 1) Deploy Code.gs as a Google Apps Script web app.
  * 2) Paste the deployed /exec URL into SCRIPT_URL below.
  */
-const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbygnediyYstL2o2mw8W8uVUk5Es3p0Mgnp4dY0M6O_rhhDUfrgvnKNl-aBuH9bNYZkofw/exec";
 const MAX_IMAGE_BYTES = 5_000_000;
 const MAX_IMAGE_DIMENSION = 2560;
 const JPEG_QUALITY = 0.94;
