@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0b10" />
+  <title>Employee Check-In Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="checkin-card" aria-labelledby="page-title">
+      <header class="card-header">
+        <div class="header-tag"><span class="live-dot"></span> OFFICIAL CHECK-IN</div>
+        <h1 id="page-title">IMT Sanity <span>Snapshot</span></h1>
+        <p class="subheading">Submit your activity details and attach a photo for verification.</p>
+      </header>
+
+      <form id="checkin-form" class="card-body" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="tl-id">TL ID <span class="required">*</span></label>
+            <input id="tl-id" name="tlId" type="text" placeholder="Enter TL ID" autocomplete="off" maxlength="40" required />
+          </div>
+          <div class="field">
+            <label for="wid">WID <span class="required">*</span></label>
+            <input id="wid" name="wid" type="text" placeholder="e.g. XI12345" autocomplete="off" maxlength="40" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="location">Location <span class="required">*</span></label>
+          <input id="location" name="location" type="text" placeholder="Location, aisle or bin" maxlength="120" required />
+        </div>
+
+        <div class="field-grid qty-remark-grid">
+          <div class="field">
+            <label for="qty">Qty <span class="required">*</span></label>
+            <input id="qty" name="qty" type="number" inputmode="numeric" min="1" step="1" placeholder="Enter quantity" required />
+          </div>
+          <div class="field">
+            <label for="remark">Remark</label>
+            <input id="remark" name="remark" type="text" placeholder="Optional remark" maxlength="500" />
+          </div>
+        </div>
+
+        <div class="field photo-field">
+          <div class="label-line">
+            <label>Photo Verification <span class="required">*</span></label>
+            <span class="helper-text">JPG image · max 1.5 MB after compression</span>
+          </div>
+          <div class="photo-options">
+            <button class="option-button" type="button" id="open-camera"><span aria-hidden="true">📷</span> Use Camera</button>
+            <button class="option-button" type="button" id="choose-photo"><span aria-hidden="true">🖼️</span> Upload Photo</button>
+          </div>
+          <input id="photo-file" type="file" accept="image/*" capture="environment" hidden />
+          <div id="preview-wrap" class="preview-wrap" hidden>
+            <img id="preview-image" alt="Selected check-in photo preview" />
+            <div class="preview-footer">
+              <span id="photo-name">Photo ready</span>
+              <button id="remove-photo" type="button" class="text-button">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="submit-button" class="submit-button" type="submit">
+          <span class="submit-label">SUBMIT RECORD</span><span aria-hidden="true">↗</span>
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="privacy-note">Your photo is stored in the configured Google Drive folder. Access depends on that folder's sharing permissions.</p>
+      </form>
+    </section>
+    <footer class="page-footer">EMPLOYEE OPERATIONS <span>·</span> CHECK-IN PORTAL</footer>
+  </main>
+
+  <!-- The form posts to Apps Script through a hidden iframe to avoid browser CORS restrictions. -->
+  <form id="transport-form" method="post" enctype="application/x-www-form-urlencoded" target="response-frame" class="hidden-transport">
+    <input id="transport-payload" type="hidden" name="payload" />
+  </form>
+  <iframe name="response-frame" id="response-frame" title="Submission response" class="hidden-transport"></iframe>
+
+  <div id="camera-modal" class="camera-modal" aria-hidden="true">
+    <div class="camera-panel" role="dialog" aria-modal="true" aria-labelledby="camera-title">
+      <div class="camera-heading">
+        <div>
+          <span class="eyebrow">PHOTO VERIFICATION</span>
+          <h2 id="camera-title">Capture snapshot</h2>
+        </div>
+        <button id="close-camera" class="close-button" type="button" aria-label="Close camera">×</button>
+      </div>
+      <video id="camera-video" autoplay playsinline muted></video>
+      <canvas id="camera-canvas" hidden></canvas>
+      <div class="camera-controls">
+        <button id="switch-camera" class="option-button secondary" type="button">↻ Switch camera</button>
+        <button id="capture-photo" class="shutter-button" type="button" aria-label="Take photo"><span></span></button>
+        <span class="camera-hint">Keep the subject in frame</span>
+      </div>
+      <p id="camera-error" class="camera-error" role="status"></p>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
